@@ -21,26 +21,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Fetch all history, so page dates come from commits
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
-      - name: Strip Protocol from URL
-        id: clean_url
-        run: |
-          # Get the raw URL (e.g., https://github.io)
-          RAW_URL="${{ steps.pages.outputs.base_url }}"
-
-          # Strip both http:// and https:// prefixes
-          CLEANED_URL="${RAW_URL#http:///}"
-          CLEANED_URL="${CLEANED_URL#https://}"
-
-          # Save it to the environment output
-          echo "stripped_url=$CLEANED_URL" >> $GITHUB_OUTPUT
-      - name: Autoset baseUrl
-        run: yq -i '.configuration.baseUrl = "${{ steps.clean_url.outputs.stripped_url }}"' quartz.config.yaml
-      - name: Read Quartz version
-        id: quartz_version
-        run: echo "sha=$(cat quartz.version)" >> "$GITHUB_OUTPUT"
       - name: Build website
         uses: quartz-community/action@v1
 

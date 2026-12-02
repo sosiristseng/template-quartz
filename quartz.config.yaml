@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics: null
   locale: en-US
-  baseUrl: sosiristseng.github.io/template-quartz
+  # baseUrl: sosiristseng.github.io/template-quartz
   ignorePatterns:
     - private
     - templates
