@@ -21,7 +21,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Fetch all history, so page dates come from commits
-          persist-credentials: false # the build never pushes
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -43,16 +42,7 @@ jobs:
         id: quartz_version
         run: echo "sha=$(cat quartz.version)" >> "$GITHUB_OUTPUT"
       - name: Build website
-        id: quartz
-        uses: raven-wing/quartz-action@v0
-        with:
-          quartz-version: ${{ steps.quartz_version.outputs.sha }}
-          config: quartz.config.yaml
-          content-dir: content
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ${{ steps.quartz.outputs.output-dir }}
+        uses: quartz-community/action@v1
 
   # Deployment job
   deploy:
